@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Para ti</title>
+  <style>
+
+    button{
+        padding: 10px 20px;
+        font-size: 14px;
+        border: none;
+        border-radius: 10px;
+        background-color: rgba(255 , 255 , 255 , 0.2);
+        color: white;
+        backdrop-filter: blur(10px);
+        cursor: pointer;
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        transition: 0.3s ease;
+    }
+
+    button:haver {
+        background-color: rgba(255, 255, 255,0.4 );
+    }
+
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-image: url(https://imagenes.eltiempo.com/files/image_1200_535/uploads/2023/06/14/648a3fdbe24a6.jpeg
+      );
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      height: 100vh;
+    }
+
+    * {
+        margin: 0;
+        padding: 0%;
+        box-sizing: border-box;
+    }
+
+    html, body {
+        overflow: hidden;
+        height: 100%    ;
+    }
+    
+    .mensaje {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 24px;
+      text-shadow: 0 0 10px #ffffff;
+      text-align: center;
+    }
+
+    .corazon {
+      position: absolute;
+      font-size: 20px;
+      animation: caer 10s linear infinite;
+      user-select: none;
+    }
+
+    @keyframes caer {
+      0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mensaje">
+    TQM<br><span style="font-size: 30px;">💘</span>
+  </div>
+
+  <script>
+    const emojis = ['💞', '💙', '🖤'];
+
+    function crearCorazon() {
+      const corazon = document.createElement('div');
+      corazon.classList.add('corazon');
+      corazon.style.left = Math.random() * 100 + 'vw';
+      corazon.style.animationDuration = 8 + Math.random() * 5 + 's';
+      corazon.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      document.body.appendChild(corazon);
+
+      setTimeout(() => {
+        corazon.remove();
+      }, 13000);
+    }
+
+    setInterval(crearCorazon, 600);
+
+    function mostrarTexto() {
+        document.getElementById('mensaje').style.display = 'block';
+        document.getElementById("miBoton").style.display = "none";
+    }
+
+   
+
+
+  </script>
+
+<div style="position: fixed; top: 70%; left: 50%; transform: translate(-50%, -50%); text-align: center; z-index: 10;">
+  <button id="miBoton" onclick="mostrarTexto()" style="padding: 12px 25px; font-size: 16px; border: none; border-radius: 20px; background-color: rgba(255, 192, 203, 0.85); color: white; cursor: pointer; backdrop-filter: blur(5px); box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+    ¿Sabías que...?
+  </button>
+  <p id="mensaje" style="margin-top: 15px; color: white; font-size: 18px; display: none; text-shadow: 1px 1px 2px black;">
+    Para mí es un placer seguir conociéndote 🖤
+  </p>
+</div>
+
+
+
+</div>
+
+</body>
+</html>
